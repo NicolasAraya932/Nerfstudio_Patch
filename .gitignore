@@ -225,3 +225,6 @@ wandb/
 *.pth
 *.safetensors
 nerfstudio_models/
+
+# Local repo index (contains machine paths)
+INDEX.json
