@@ -89,7 +89,9 @@ def load_dataparser_outputs_from_contract(contract_path: Path, split: str) -> Da
         available = ", ".join(sorted(splits_payload))
         raise ValueError(f"Unknown dataparser contract split '{split}' in {contract_path}; available: {available}.")
 
-    dataset_dir = Path(payload["dataset_dir"])
+    # Resolve relative paths from where the contract sits (<dataset>/metadata/dataparser/),
+    # not from the absolute dataset_dir it was written with, so a moved dataset still loads.
+    dataset_dir = contract_path.parents[2]
     split_payload = splits_payload[split_key]
     shared_payload = payload["shared"]
     cameras_payload = split_payload["cameras"]
